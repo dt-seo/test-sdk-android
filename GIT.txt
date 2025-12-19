@@ -1,0 +1,314 @@
+# 🚀 GitHub'a Kod Gönderme Rehberi
+
+## 📋 Basit Adımlar
+
+### 1️⃣ Değişikliklerinizi Yapın
+
+Kodunuzu düzenleyin, değişikliklerinizi yapın.
+
+---
+
+### 2️⃣ Değişiklikleri Kontrol Edin
+
+```bash
+cd /Users/emirefeusenmez/code/realtime/analytics-dashboard
+git status
+```
+
+Hangi dosyaların değiştiğini göreceksiniz.
+
+---
+
+### 3️⃣ Güncel Kodu Çekin (ÖNEMLİ!)
+
+**Her zaman önce güncel kodu çekin:**
+
+```bash
+git checkout main
+git pull origin main
+```
+
+Bu adım çok önemli! Diğer bilgisayardan yapılan değişiklikleri alır.
+
+---
+
+### 4️⃣ Yeni Branch Oluşturun
+
+Main branch'e direkt push yapmayın. Feature branch kullanın:
+
+```bash
+git checkout -b feature/degisiklik-aciklamasi
+```
+
+**Branch isim örnekleri:**
+- `feature/site-management-update`
+- `fix/login-bug`
+- `feat/add-new-chart`
+
+---
+
+### 5️⃣ Değişiklikleri Ekleyin
+
+```bash
+git add .
+```
+
+Veya sadece belirli dosyaları eklemek için:
+
+```bash
+git add src/components/SiteManagement.svelte
+```
+
+---
+
+### 6️⃣ Commit Yapın
+
+```bash
+git commit -m "feat: SiteManagement başlığını Türkçe'ye çevirdim"
+```
+
+**Commit mesaj formatları:**
+- `feat:` - Yeni özellik
+- `fix:` - Hata düzeltme
+- `refactor:` - Kod iyileştirme
+- `docs:` - Dokümantasyon
+- `style:` - Stil değişiklikleri
+
+---
+
+### 7️⃣ GitHub'a Push Edin
+
+```bash
+git push origin feature/degisiklik-aciklamasi
+```
+
+---
+
+### 8️⃣ Pull Request (PR) Açın
+
+#### GitHub Web UI'dan:
+
+1. GitHub'a gidin: https://github.com/dmbi-analytics/analytics-dashboard
+2. "Compare & pull request" butonuna tıklayın
+3. PR başlığı ve açıklama yazın
+4. "Create pull request" tıklayın
+
+#### GitHub CLI ile (Terminal'den):
+
+```bash
+gh pr create --title "feat: SiteManagement güncellemesi" --body "Başlık Türkçe'ye çevrildi"
+```
+
+---
+
+### 9️⃣ PR'ı Merge Edin
+
+#### GitHub Web UI'dan:
+
+1. PR sayfasına gidin
+2. Testlerin geçtiğini kontrol edin (yeşil tik ✅)
+3. "Merge pull request" butonuna tıklayın
+4. "Confirm merge" tıklayın
+
+#### GitHub CLI ile:
+
+```bash
+gh pr merge --squash --delete-branch
+```
+
+---
+
+### 🔟 Deployment Otomatik Başlar
+
+PR merge edildikten sonra:
+- ✅ GitHub Actions otomatik çalışır
+- ✅ Testler geçer
+- ✅ Production'a deploy olur (~2-3 dakika)
+- ✅ Telegram bildirimi gelir
+
+---
+
+## 📝 Hızlı Komut Özeti
+
+```bash
+# 1. Güncel kodu çek
+git checkout main
+git pull origin main
+
+# 2. Yeni branch oluştur
+git checkout -b feature/degisiklik-aciklamasi
+
+# 3. Değişiklikleri ekle
+git add .
+
+# 4. Commit yap
+git commit -m "feat: değişiklik açıklaması"
+
+# 5. Push et
+git push origin feature/degisiklik-aciklamasi
+
+# 6. PR aç (opsiyonel - GitHub CLI varsa)
+gh pr create --title "feat: değişiklik açıklaması"
+```
+
+---
+
+## ⚠️ Önemli Notlar
+
+### ❌ YAPMAYIN:
+
+1. **Main branch'e direkt push yapmayın:**
+   ```bash
+   # ❌ YANLIŞ
+   git push origin main
+   ```
+
+2. **Pull yapmadan push yapmayın:**
+   ```bash
+   # ❌ YANLIŞ - Önce pull yapın!
+   git push origin feature/branch-name
+   ```
+
+3. **Force push yapmayın:**
+   ```bash
+   # ❌ YANLIŞ - Asla yapmayın!
+   git push --force
+   ```
+
+### ✅ YAPIN:
+
+1. **Her zaman önce pull yapın**
+2. **Feature branch kullanın**
+3. **PR açıp merge edin**
+4. **Anlamlı commit mesajları yazın**
+
+---
+
+## 🔄 Diğer Bilgisayarda Güncelleme
+
+Diğer bilgisayarda çalışıyorsanız:
+
+```bash
+# Main branch'e geç
+git checkout main
+
+# Güncel kodu çek
+git pull origin main
+
+# Artık güncel kodunuz var!
+```
+
+---
+
+## 🐛 Sorun Giderme
+
+### "Your branch is behind" hatası:
+
+```bash
+git checkout main
+git pull origin main
+git checkout feature/your-branch
+git merge main
+# Veya
+git rebase main
+```
+
+### "Merge conflict" hatası:
+
+1. Conflict'leri çözün (dosyalarda `<<<<<<<` işaretleri)
+2. Çözülen dosyaları ekleyin:
+   ```bash
+   git add .
+   git commit -m "fix: resolve merge conflicts"
+   git push origin feature/your-branch
+   ```
+
+### "Permission denied" hatası:
+
+SSH key'iniz doğru ayarlanmış mı kontrol edin:
+
+```bash
+ssh -T git@github.com
+```
+
+---
+
+## 📱 GitHub CLI Kurulumu (Opsiyonel)
+
+Terminal'den PR açmak için:
+
+```bash
+# macOS
+brew install gh
+
+# Kurulum sonrası
+gh auth login
+```
+
+---
+
+## 🎯 Örnek Senaryo
+
+### Senaryo: SiteManagement.svelte'yi güncellemek
+
+```bash
+# 1. Güncel kodu çek
+cd /Users/emirefeusenmez/code/realtime/analytics-dashboard
+git checkout main
+git pull origin main
+
+# 2. Yeni branch oluştur
+git checkout -b feature/site-management-turkce
+
+# 3. Dosyayı düzenle (SiteManagement.svelte)
+# ... değişikliklerinizi yapın ...
+
+# 4. Değişiklikleri ekle
+git add src/components/SiteManagement.svelte
+
+# 5. Commit yap
+git commit -m "feat: SiteManagement başlığını Türkçe'ye çevirdim"
+
+# 6. Push et
+git push origin feature/site-management-turkce
+
+# 7. PR aç (GitHub CLI varsa)
+gh pr create --title "feat: SiteManagement Türkçe" --body "Başlık güncellendi"
+
+# 8. GitHub Web UI'dan PR'ı merge et
+# https://github.com/dmbi-analytics/analytics-dashboard/pulls
+```
+
+---
+
+## ✅ Checklist
+
+Her değişiklik için:
+
+- [ ] `git pull origin main` yaptım
+- [ ] Feature branch oluşturdum
+- [ ] Değişikliklerimi yaptım
+- [ ] `git add .` yaptım
+- [ ] `git commit -m "..."` yaptım
+- [ ] `git push origin feature/...` yaptım
+- [ ] PR açtım
+- [ ] PR'ı merge ettim
+- [ ] Deployment'ı bekledim
+
+---
+
+## 🎉 Başarılı!
+
+Artık kodunuz production'da! 🚀
+
+**Dashboard:** https://realtime.dmbi.site
+
+---
+
+## 📞 Yardım
+
+Sorun yaşarsanız:
+1. `git status` ile durumu kontrol edin
+2. `git log` ile commit geçmişine bakın
+3. GitHub Actions log'larına bakın: https://github.com/dmbi-analytics/analytics-dashboard/actions
+
